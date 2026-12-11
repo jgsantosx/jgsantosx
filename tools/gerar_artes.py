@@ -1,6 +1,6 @@
 """Gera as artes SVG do perfil (estilo streetwear noturno).
 
-Uso: python tools/gerar_artes.py <pasta-das-fontes> assets
+Uso: python tools/gerar_artes.py <pasta-das-fontes> assets [banner-do-bot.svg]
 Precisa de: pip install fonttools
 Fontes (Google Fonts, licenças livres), baixe para <pasta-das-fontes>:
   https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf
@@ -335,15 +335,171 @@ def footer():
 """
 
 
+def phone(x, y, w, h, angle):
+    """Celular com um alerta de exemplo do bot no Telegram."""
+    pad = 16
+    bx, bw = x + pad, w - 2 * pad
+    parts = [f'<g transform="rotate({angle} {x + w / 2} {y + h / 2})">',
+             f'<rect x="{x - 10}" y="{y - 10}" width="{w + 20}" height="{h + 20}" rx="36" fill="#1B1D24" stroke="#33363F" stroke-width="2"/>',
+             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="26" fill="#0E1621"/>',
+             f'<rect x="{x}" y="{y}" width="{w}" height="54" rx="26" fill="#17212B"/><rect x="{x}" y="{y + 30}" width="{w}" height="24" fill="#17212B"/>',
+             f'<circle cx="{x + 34}" cy="{y + 28}" r="14" fill="{YEL}"/>']
+    d, _ = ANTON.path("B", 16, x + 34, y + 34, anchor="middle")
+    parts.append(f'<path d="{d}" fill="{INK}"/>')
+    d, _ = MONO.path("Bot de Concursos", 13, x + 56, y + 26)
+    parts.append(f'<path d="{d}" fill="{PAPER}"/>')
+    d, _ = MONO.path("bot", 10, x + 56, y + 41)
+    parts.append(f'<path d="{d}" fill="#7D8B99"/>')
+    top = y + 72
+    lines = [
+        ("NOVA OPORTUNIDADE!", YEL, 13),
+        ("", None, 0),
+        ("Concurso Exemplo - Analista TI", PAPER, 11),
+        ("Banca: Fundação Exemplo", "#AEB9C4", 11),
+        ("Salário Base: R$ 6.500,00", PAPER, 11),
+        ("", None, 0),
+        ("Início: 05/01   Fim: 30/01", "#AEB9C4", 11),
+        ("Prova: 15/03", "#AEB9C4", 11),
+        ("", None, 0),
+        ("Benefícios: VA + plano de saúde", "#AEB9C4", 11),
+        ("", None, 0),
+        ("Resumo: vaga de TI no RJ, nível", PAPER, 11),
+        ("superior, inscrições abertas.", PAPER, 11),
+    ]
+    bubble_h = 26 + sum(17 if t else 8 for t, _, _ in lines)
+    parts.append(f'<rect x="{bx}" y="{top}" width="{bw}" height="{bubble_h}" rx="12" fill="#182533"/>')
+    cy = top + 24
+    for text, color, size in lines:
+        if not text:
+            cy += 8
+            continue
+        d, _ = MONO.path(text, size, bx + 12, cy)
+        parts.append(f'<path d="{d}" fill="{color}"/>')
+        cy += 17
+    by = top + bubble_h + 8
+    for label in ("Inscrever-se na Banca", "Abrir Painel de Controle"):
+        parts.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="32" rx="9" fill="#22303F"/>')
+        d, _ = MONO.path(label, 11.5, bx + bw / 2, by + 20, anchor="middle")
+        parts.append(f'<path d="{d}" fill="#6AB3F3"/>')
+        by += 38
+    parts.append("</g>")
+    return "\n  ".join(parts)
+
+
+def chips(items, x, y, size=15):
+    """Etapas do fluxo como etiquetas amarelas ligadas por setas."""
+    out, cx = [], x
+    for i, text in enumerate(items):
+        d, w = ANTON.path(text, size, cx + 12, y + size + 6, tracking=1)
+        out.append(f'<rect x="{num(cx)}" y="{y}" width="{num(w + 24)}" height="{size + 16}" fill="{YEL}"/>')
+        out.append(f'<path d="{d}" fill="{INK}"/>')
+        cx += w + 24
+        if i < len(items) - 1:
+            mid = y + (size + 16) / 2
+            out.append(f'<path d="M{num(cx + 5)},{num(mid)}h14m-6,-6l6,6l-6,6" stroke="{PAPER}" stroke-width="2.5" fill="none"/>')
+            cx += 26
+    return "\n  ".join(out), cx - x
+
+
+def destaque():
+    W, H = 1200, 600
+    rng = random.Random(4004)
+    far, near, wins = skyline(rng, W, 600, (50, 110), (30, 110))
+    t1, _ = ANTON.path("BOT DE", 96, 60, 205, tracking=2)
+    t2, _ = ANTON.path("CONCURSOS", 96, 60, 305, tracking=2)
+    sub1, _ = MONO.path("Caça concurso e vaga no RJ, lê o edital", 17, 62, 352)
+    sub2, _ = MONO.path("com IA e me avisa no Telegram.", 17, 62, 378)
+    flow1, _ = chips(["COLETA", "FILTRA", "IA LÊ O EDITAL", "AVISA NO TELEGRAM"], 60, 412)
+    stack, _ = MONO.path("PYTHON · GEMINI · TELEGRAM BOT API · POSTGRESQL · RENDER", 12.5, 62, 482, tracking=1)
+    tag, tw = ANTON.path("DESTAQUE // DROP #001", 22, 78, 98, tracking=2)
+    ex, _ = MONO.path("EXEMPLO DE ALERTA", 11, 985, 76, anchor="middle", tracking=2)
+    cta, cw = ANTON.path("VER O CÓDIGO  >>", 20, 0, 0, tracking=2)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img">
+  <title>Destaque: Bot de Concursos. Caça concurso e vaga no RJ, lê o edital com IA e avisa no Telegram.</title>
+  <defs>{defs_common()}
+  </defs>{STYLE}
+  <rect width="{W}" height="{H}" fill="url(#sky)"/>
+  <circle cx="700" cy="120" r="90" fill="url(#moonglow)"/>
+  <circle cx="700" cy="120" r="46" fill="#EFE7C6" opacity=".9"/>
+  {bats([("M1260,120 C1000,60 860,160 700,90 S300,140 -60,60", 15, 0, 0.7)])}
+  {far}
+  {beams([(560, 560, -18, 12, 10), (1150, 560, 14, -10, 12)])}
+  {near}
+  <g>
+    {wins}
+  </g>
+  {rain(rng, W, H, 150, 0.14)}
+  <rect width="{W}" height="{H}" fill="#000" opacity=".25"/>
+  <g transform="rotate(-2 70 90)">
+    <rect x="62" y="68" width="{num(tw + 32)}" height="42" fill="{YEL}"/>
+    <path d="{tag}" fill="{INK}"/>
+  </g>
+  <path d="{t1}" fill="{YEL}" transform="translate(5 5)"/>
+  <path d="{t1}" fill="{PAPER}"/>
+  <path d="{t2}" fill="{YEL}" transform="translate(5 5)"/>
+  <path d="{t2}" fill="{PAPER}"/>
+  <path d="{sub1}" fill="{PAPER}"/>
+  <path d="{sub2}" fill="{PAPER}"/>
+  {flow1}
+  <path d="{stack}" fill="{YEL}" opacity=".9"/>
+  <g transform="translate(62 506)">
+    <rect width="{num(cw + 30)}" height="36" fill="none" stroke="{YEL}" stroke-width="2"/>
+    <path d="{cta}" fill="{PAPER}" transform="translate(15 27)"/>
+  </g>
+  <path d="{ex}" fill="{PAPER}" opacity=".7"/>
+  {phone(840, 104, 290, 392, 4)}
+</svg>
+"""
+
+
+def bot_banner():
+    W, H = 1200, 380
+    rng = random.Random(1311)
+    far, near, wins = skyline(rng, W, 340, (60, 130), (30, 140))
+    t, _ = ANTON.path("BOT DE CONCURSOS RJ", 92, 60, 170, tracking=2)
+    s1, _ = MONO.path("Monitora concursos e vagas, lê o edital com IA", 18, 62, 214)
+    s2, _ = MONO.path("e avisa no Telegram só o que vale a pena.", 18, 62, 240)
+    lab, _ = MONO.path("PYTHON 3.13 // GEMINI // TELEGRAM // POSTGRESQL", 13, 62, 66, tracking=1.5)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img">
+  <title>Bot de Concursos RJ: monitora concursos e vagas, lê o edital com IA e avisa no Telegram.</title>
+  <defs>{defs_common()}
+  </defs>{STYLE}
+  <rect width="{W}" height="{H}" fill="url(#sky)"/>
+  <circle cx="1010" cy="110" r="100" fill="url(#moonglow)"/>
+  <circle cx="1010" cy="110" r="52" fill="#EFE7C6"/>
+  {bats([("M1260,80 C1100,140 980,40 860,110 S600,30 -60,100", 13, 0, 0.8)])}
+  {far}
+  {beams([(320, 300, -16, 14, 9), (1090, 310, 14, -16, 11)])}
+  {near}
+  <g>
+    {wins}
+  </g>
+  {rain(rng, W, H, 140, 0.15)}
+  <path d="{lab}" fill="{YEL}"/>
+  <path d="{t}" fill="{YEL}" transform="translate(5 5)"/>
+  <path d="{t}" fill="{PAPER}"/>
+  <path d="{s1}" fill="{PAPER}"/>
+  <path d="{s2}" fill="{PAPER}"/>
+  {tape_scroller(338, 36, "PCI CONCURSOS  ///  CONCURSOS NO BRASIL  ///  LÊ O EDITAL EM PDF  ///  GEMINI  ///  TELEGRAM  ///  FILTRO DE ÁREA E SALÁRIO  ///  ", 20, W, -1.2)}
+</svg>
+"""
+
+
 SECTIONS = [
-    ("tape-quem-sou-eu.svg", "N° 01", "QUEM SOU EU", -1),
-    ("tape-drops.svg", "N° 02", "DROPS // PROJETOS", 1),
-    ("tape-arsenal.svg", "N° 03", "ARSENAL // STACK", -1),
-    ("tape-ronda.svg", "N° 04", "RONDA NOTURNA // COMMITS", 1),
-    ("tape-arquivos.svg", "N° 05", "ARQUIVOS SECRETOS", -1),
+    ("tape-destaque.svg", "N° 01", "DESTAQUE", 1),
+    ("tape-quem-sou-eu.svg", "N° 02", "QUEM SOU EU", -1),
+    ("tape-drops.svg", "N° 03", "DROPS // PROJETOS", 1),
+    ("tape-arsenal.svg", "N° 04", "ARSENAL // STACK", -1),
+    ("tape-ronda.svg", "N° 05", "RONDA NOTURNA // COMMITS", 1),
+    ("tape-arquivos.svg", "N° 06", "ARQUIVOS SECRETOS", -1),
 ]
 
 os.makedirs(OUT, exist_ok=True)
+with open(os.path.join(OUT, "destaque-bot.svg"), "w") as fh:
+    fh.write(destaque())
+if len(sys.argv) > 3:  # banner do repositório bot_concursos_rj
+    with open(sys.argv[3], "w") as fh:
+        fh.write(bot_banner())
 with open(os.path.join(OUT, "header.svg"), "w") as fh:
     fh.write(header())
 with open(os.path.join(OUT, "footer.svg"), "w") as fh:
