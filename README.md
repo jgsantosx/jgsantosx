@@ -1,7 +1,7 @@
 <img src="assets/header.svg" width="100%" alt="JOÃO GABRIEL. Dev full stack, cria do Rio. Skyline de uma cidade sombria à noite, com lua cheia, holofotes, chuva, morcegos e a pichação jgsantosx num muro." />
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Anton&size=30&pause=1200&color=FFD60A&center=true&vCenter=true&width=640&height=50&letterSpacing=2px&lines=DEV+FULL+STACK%2C+CRIA+DO+RIO;TRAINEE+FULL+STACK;DE+DIA+LARAVEL+%2B+ANGULAR%2C+DE+NOITE+JAVA;J%C3%81+FIZ+WEB+CONVERSAR+COM+COBOL;SE+REPETE%2C+EU+AUTOMATIZO" alt="Dev full stack, cria do Rio. Trainee full stack. Se repete, eu automatizo." />
+  <img src="https://readme-typing-svg.demolab.com?font=UnifrakturMaguntia&size=40&pause=1200&color=FFD60A&center=true&vCenter=true&width=700&height=64&lines=Dev+full+stack%2C+cria+do+Rio;Trainee+full+stack;De+dia+Laravel+%2B+Angular%2C+de+noite+Java;J%C3%A1+fiz+web+conversar+com+Cobol;Se+repete%2C+eu+automatizo" alt="Dev full stack, cria do Rio. Trainee full stack. Se repete, eu automatizo." />
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@
 <img src="assets/tape-ronda.svg" width="100%" alt="N° 04: Ronda noturna // Commits" />
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=jgsantosx&locale=pt_BR&background=0A0A0A&border=FFD60A&stroke=2A2A2A&ring=FFD60A&fire=FFD60A&currStreakNum=EDEAE0&sideNums=EDEAE0&currStreakLabel=FFD60A&sideLabels=FFD60A&dates=8B8B8B" alt="Sequência de commits" />
+  <img src="https://raw.githubusercontent.com/jgsantosx/jgsantosx/output/cidade-gotica.svg" width="100%" alt="Minhas contribuições como uma cidade gótica em 3D, com prédios amarelos que crescem conforme os commits" />
 </p>
 
 <p align="center">
@@ -56,17 +56,9 @@
   </picture>
 </p>
 
-<p align="center"><sub>A cobrinha faz a ronda no meu gráfico de contribuições a cada 12 horas.</sub></p>
+<p align="center"><sub>A cidade cresce a cada commit. A cobrinha faz a ronda a cada 12 horas.</sub></p>
 
-<img src="assets/tape-piada.svg" width="100%" alt="N° 05: Piada do dia" />
-
-<p align="center">
-  <img src="https://readme-jokes.vercel.app/api?bgColor=%230A0A0A&borderColor=%23FFD60A&qColor=%23FFD60A&aColor=%23EDEAE0&textColor=%23EDEAE0&codeColor=%23FFD60A" alt="Piada de programador" />
-</p>
-
-<p align="center"><sub>🃏 Vem em inglês. Se não teve graça, atualiza a página que vem outra.</sub></p>
-
-<img src="assets/tape-arquivos.svg" width="100%" alt="N° 06: Arquivos secretos" />
+<img src="assets/tape-arquivos.svg" width="100%" alt="N° 05: Arquivos secretos" />
 
 - Se uma tarefa se repete mais de três vezes, ela vira script
 - Meu bot lê edital de concurso pra mim. Eu só leio o resumo no Telegram

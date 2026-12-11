@@ -1,0 +1,19 @@
+{
+  "type": "normal",
+  "fileName": "cidade-gotica.svg",
+  "backgroundColor": "#0A0A0A",
+  "foregroundColor": "#EDEAE0",
+  "strongColor": "#FFD60A",
+  "weakColor": "#8B8B8B",
+  "radarColor": "#FFD60A",
+  "growingAnimation": true,
+  "contribColors": ["#1C1D22", "#4A3F0C", "#8A7410", "#C9A800", "#FFD60A"],
+  "l10n": {
+    "commit": "commits",
+    "repo": "repos",
+    "review": "reviews",
+    "pullreq": "PRs",
+    "issue": "issues",
+    "contrib": "contribuições"
+  }
+}

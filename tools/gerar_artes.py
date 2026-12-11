@@ -340,8 +340,7 @@ SECTIONS = [
     ("tape-drops.svg", "N° 02", "DROPS // PROJETOS", 1),
     ("tape-arsenal.svg", "N° 03", "ARSENAL // STACK", -1),
     ("tape-ronda.svg", "N° 04", "RONDA NOTURNA // COMMITS", 1),
-    ("tape-piada.svg", "N° 05", "PIADA DO DIA", -1),
-    ("tape-arquivos.svg", "N° 06", "ARQUIVOS SECRETOS", 1),
+    ("tape-arquivos.svg", "N° 05", "ARQUIVOS SECRETOS", -1),
 ]
 
 os.makedirs(OUT, exist_ok=True)
