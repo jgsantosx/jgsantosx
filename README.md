@@ -1,7 +1,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:F5A623&height=200&section=header&text=E%20a%C3%AD%2C%20eu%20sou%20o%20Jo%C3%A3o&fontColor=ffffff&fontSize=46&fontAlignY=38&animation=fadeIn" alt="E aí, eu sou o João" width="100%" />
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=F5A623&center=true&vCenter=true&width=600&lines=Dev+full+stack+l%C3%A1+do+Rio;Trainee+full+stack+na+Crase+Sigma;De+dia+Laravel+%2B+Angular%2C+de+noite+Java;J%C3%A1+fiz+web+conversar+com+COBOL;Se+repete%2C+eu+automatizo" alt="Dev full stack lá do Rio. Se repete, eu automatizo." />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=F5A623&center=true&vCenter=true&width=600&lines=Dev+full+stack+l%C3%A1+do+Rio;Trainee+full+stack;De+dia+Laravel+%2B+Angular%2C+de+noite+Java;J%C3%A1+fiz+web+conversar+com+COBOL;Se+repete%2C+eu+automatizo" alt="Dev full stack lá do Rio. Se repete, eu automatizo." />
 </p>
 
 <p align="center">
