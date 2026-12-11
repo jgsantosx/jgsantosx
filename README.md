@@ -1,7 +1,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:F5A623&height=200&section=header&text=E%20a%C3%AD%2C%20eu%20sou%20o%20Jo%C3%A3o&fontColor=ffffff&fontSize=46&fontAlignY=38&animation=fadeIn" alt="E aí, eu sou o João" width="100%" />
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=F5A623&center=true&vCenter=true&width=520&lines=Dev+full+stack+j%C3%BAnior+l%C3%A1+do+Rio;Transformo+tarefa+chata+em+script;Estagi%C3%A1rio+de+RPA+na+Priner;Aprendendo+Java+%2B+Spring+Boot;Se+repete%2C+eu+automatizo" alt="Dev full stack júnior lá do Rio. Se repete, eu automatizo." />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=F5A623&center=true&vCenter=true&width=600&lines=Dev+full+stack+l%C3%A1+do+Rio;Trainee+full+stack+na+Crase+Sigma;De+dia+Laravel+%2B+Angular%2C+de+noite+Java;J%C3%A1+fiz+web+conversar+com+COBOL;Se+repete%2C+eu+automatizo" alt="Dev full stack lá do Rio. Se repete, eu automatizo." />
 </p>
 
 <p align="center">
@@ -17,11 +17,13 @@
 
 ### 🧑‍💻 Quem sou eu
 
-- 🤖 Hoje sou **estagiário de RPA na Priner**: faço robô, integro sistema com sistema, mexo com API e dado. E de vez em quando escrevo documentação também (alguém tem que fazer)
+- 💼 Hoje sou **trainee full stack na Crase Sigma**: Laravel no back, Angular no front, PostgreSQL no meio e, de vez em quando, uma conversa com um sistema em **COBOL** (sim, ele existe e tá firme)
+- 🤖 Antes fui **estagiário de RPA na Priner**: robô com Power Automate, Power Apps, Python e Selenium, e integração com o TOTVS RM via API pra tirar trabalho manual de vários setores
 - 🎓 Tô cursando **Análise e Desenvolvimento de Sistemas** na Veiga de Almeida
-- 🐘 Comecei lá atrás no técnico de Desenvolvimento Web do Santo Inácio, com PHP e Laravel
+- 🐘 Fiz o técnico de Desenvolvimento Web no Santo Inácio. Foi lá que o PHP entrou na minha vida, e agora ele voltou com o Laravel
 - 🧓 No Lions Club ensinei idosos e pessoas com deficiência visual a mexer em celular, internet e Windows. Foi onde aprendi a explicar tecnologia com paciência
-- ☕ Agora tô mergulhado em **Java + Spring Boot + PostgreSQL**
+- ☕ Nos projetos pessoais o papo é **Java 21 + Spring Boot + React + PostgreSQL + Docker**
+- 📋 Tenho certificado de **Kanban Essentials**, então meus cards andam da esquerda pra direita
 
 ### 🔨 Coisas que eu andei construindo
 
@@ -37,12 +39,12 @@
 ### 🧰 Com o que eu trabalho
 
 <p>
-  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,vite,tailwind&perline=12" alt="Front-end" /><br>
-  <img src="https://skillicons.dev/icons?i=java,spring,python,django,nodejs,nestjs,express&perline=12" alt="Back-end" /><br>
+  <img src="https://skillicons.dev/icons?i=ts,js,angular,react,nextjs,vite,tailwind&perline=12" alt="Front-end" /><br>
+  <img src="https://skillicons.dev/icons?i=java,spring,php,laravel,python,django,flask,nodejs,nestjs,express&perline=12" alt="Back-end" /><br>
   <img src="https://skillicons.dev/icons?i=postgres,mysql,prisma,docker,git,linux,selenium&perline=12" alt="Banco e ferramentas" />
 </p>
 
-E no dia a dia de RPA: **Power Automate** e **Selenium**.
+E na parte de automação e integração: **Power Automate**, **Power Apps**, APIs REST com OAuth2 e JWT, **TOTVS RM**, FTP e, claro, COBOL.
 
 ### 🔥 Ritmo de commits
 
@@ -70,6 +72,7 @@ E no dia a dia de RPA: **Power Automate** e **Selenium**.
 
 - Se uma tarefa se repete mais de três vezes, ela vira script
 - Meu bot lê edital de concurso pra mim. Eu só leio o resumo no Telegram
+- Já fiz sistema web conversar com COBOL. Os dinossauros não foram extintos, viraram sistema legado 🦖
 - O fundo do meu portfólio é Gotham City. Tirem suas próprias conclusões 🦇
 
 ---
